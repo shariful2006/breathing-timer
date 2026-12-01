@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --surface-canvas: #f3f6f5;
+    --surface-panel: #ffffff;
+    --surface-subtle: #e9efed;
+    --text-primary: #101918;
+    --text-secondary: #4c5d5a;
+    --border-hairline: rgba(16, 25, 24, 0.09);
+  }
+
+  .dark {
+    --surface-canvas: #0b1114;
+    --surface-panel: #11191d;
+    --surface-subtle: #182329;
+    --text-primary: #edf2f2;
+    --text-secondary: #8ea0a4;
+    --border-hairline: rgba(237, 242, 242, 0.09);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+}
+
+/* Custom range input styling for calm precision */
+input[type="range"].cadence-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--surface-subtle);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].cadence-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #0d9488;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark input[type="range"].cadence-slider::-webkit-slider-thumb {
+  background: #2dd4bf;
+  border-color: #0b1114;
+}
+
+input[type="range"].cadence-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].cadence-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #0d9488;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.dark input[type="range"].cadence-slider::-moz-range-thumb {
+  background: #2dd4bf;
+  border-color: #0b1114;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
